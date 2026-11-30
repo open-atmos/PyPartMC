@@ -15,7 +15,7 @@ program main
   integer :: n_part_add
   real(kind=dp), dimension(n_part) :: num_concs, masses
 
-  call rand_init(44)
+  call pmc_srand(44)
 
   call spec_file_open("aero_data.dat", f_aero_data)
   call spec_file_read_aero_data(f_aero_data, aero_data)
