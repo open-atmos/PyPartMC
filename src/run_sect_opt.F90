@@ -45,6 +45,9 @@ module PyPartMC_run_sect_opt
     call spec_file_read_real(file, 't_output', run_sect_opt%t_output)
     call spec_file_read_real(file, 't_progress', run_sect_opt%t_progress)
 
+    ! not exposed yet (PartMC reads it only with loss_function drydep)
+    run_sect_opt%do_aero_dilution = .true.
+
     call spec_file_read_logical(file, 'do_coagulation', &
          run_sect_opt%do_coagulation)
     if (run_sect_opt%do_coagulation) then
