@@ -285,6 +285,9 @@ examples = [
     "SciPy",
     "dustpy; platform_system != 'Windows'"
 ]
+CI_version_pins = [
+    "PySDM == 3.0.0"
+]
 
 [project.urls]
 Documentation = "https://open-atmos.github.io/PyPartMC"
