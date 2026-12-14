@@ -127,7 +127,7 @@ jobs:
 
       - run: | 
           temp=`find dist/ -name "*cp312*.whl"`
-          python -m pip install $temp[examples]
+          python -m pip install $temp[examples, CI_version_pins]
           ex -sc 'g/^PyPartMC/d' -cx .binder/requirements.txt
           python -m pip install --force-reinstall --no-deps $PIP_INSTALL_OPTS -r .binder/requirements.txt
           python -m pip install $PIP_INSTALL_OPTS -r gitmodules/devops_tests/requirements.txt
@@ -254,7 +254,7 @@ jobs:
        
       - run: | 
           temp=`find dist/ -name "*cp313*.whl"`
-          python -m pip install $temp[examples]
+          python -m pip install $temp[examples, CI_version_pins]
       - run: pip install pytest-codeblocks pytest
       - run: python -c "import pytest_codeblocks; code=pytest_codeblocks.extract_from_file('README.md'); f=open('readme.jl', 'w'); f.writelines(block.code for block in code if block.syntax=='Julia'); f.close()"
       - run: cat -n readme.jl
@@ -292,7 +292,7 @@ jobs:
         
       - run: | 
           temp=`find dist/ -name "*cp313*.whl"`
-          python -m pip install $temp[examples]
+          python -m pip install $temp[examples, CI_version_pins]
 
       - run: pip install pytest-codeblocks pytest
       - run: python -c "import pytest_codeblocks; code=pytest_codeblocks.extract_from_file('README.md'); f=open('readme.py', 'w'); f.writelines(block.code for block in code if block.syntax=='Python'); f.close()"
