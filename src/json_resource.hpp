@@ -172,7 +172,7 @@ struct JSONResource {
             // TODO #112
             return;
         }
-        auto value = it->is_array()
+        auto value = (it->is_array() || it->is_object())
             ? name
             : it->begin()->get<bpstd::string_view>();  // TODO #112: is this path used anywhere?
         if ((int)value.size() > *var_size) {
