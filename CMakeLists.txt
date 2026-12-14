@@ -673,14 +673,13 @@ _install(
 )
 
 _install(
-    DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/src/
-    DESTINATION PyPartMC/include/PyPartMC
-    FILES_MATCHING PATTERN "*.hpp"
+  DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/gitmodules/json/include/nlohmann
+  DESTINATION PyPartMC/include
 )
 
 _install(
-  DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/gitmodules/json/include/nlohmann
-  DESTINATION PyPartMC/include
+  FILES ${CMAKE_CURRENT_SOURCE_DIR}/gitmodules/json/LICENSE.MIT
+  DESTINATION PyPartMC/include/nlohmann
 )
 
 _install(
@@ -689,8 +688,18 @@ _install(
 )
 
 _install(
+  FILES ${CMAKE_CURRENT_SOURCE_DIR}/gitmodules/span/LICENSE_1_0.txt
+  DESTINATION PyPartMC/include/tcb
+)
+
+_install(
   DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/gitmodules/string_view-standalone/include/bpstd
   DESTINATION PyPartMC/include
+)
+
+_install(
+  FILES ${CMAKE_CURRENT_SOURCE_DIR}/gitmodules/string_view-standalone/LICENSE
+  DESTINATION PyPartMC/include/bpstd
 )
 
 _install(
@@ -699,8 +708,23 @@ _install(
 )
 
 _install(
+  FILES ${CMAKE_CURRENT_SOURCE_DIR}/gitmodules/optional/COPYING
+  DESTINATION PyPartMC/include/tl
+)
+
+_install(
   DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/gitmodules/nanobind_json/include/nanobind_json
   DESTINATION PyPartMC/include
+)
+
+_install(
+  FILES ${CMAKE_CURRENT_SOURCE_DIR}/gitmodules/nanobind_json/LICENSE
+  DESTINATION PyPartMC/include/nanobind_json
+)
+
+_install(
+  FILES ${CMAKE_CURRENT_SOURCE_DIR}/LICENSE
+  DESTINATION PyPartMC/
 )
 
 _install(TARGETS partmclib
