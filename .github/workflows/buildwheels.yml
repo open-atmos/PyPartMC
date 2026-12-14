@@ -261,7 +261,9 @@ jobs:
 
       - uses: julia-actions/setup-julia@v3
       - run: mkdir readme_output
-      - run: julia readme.jl > readme_output/julia_${{ matrix.os }}.txt
+      - run: |
+          julia readme.jl > readme_output/julia_${{ matrix.os }}.txt
+          diff readme_output/julia_${{ matrix.os }}.txt <(julia readme.jl)
       - uses: actions/upload-artifact@v7
         with:
           name: readme_output-julia_${{matrix.os}}
@@ -297,7 +299,9 @@ jobs:
       - run: cat -n readme.py
 
       - run: mkdir readme_output
-      - run: python -We readme.py > readme_output/python_${{ matrix.os }}.txt
+      - run: |
+          python -We readme.py > readme_output/python_${{ matrix.os }}.txt
+          diff readme_output/python_${{ matrix.os }}.txt <(python -We readme.py)
       - uses: actions/upload-artifact@v7
         with:
           name: readme_output-python_${{matrix.os}}
@@ -328,6 +332,7 @@ jobs:
           mkdir readme_output
           cd readme_fortran
           ./build/main > ../readme_output/fortran_${{matrix.os}}.txt
+          diff ../readme_output/fortran_${{matrix.os}}.txt <(./build/main)
 
       - uses: actions/upload-artifact@v7
         with:
@@ -414,21 +419,23 @@ jobs:
          cd build
          cmake ..
          cmake --build .
-      - if: matrix.os == 'windows-latest'
-        run: |
-         gdb -batch \
-         -ex "run" \
-         -ex "bt full" \
-         -ex "quit $_exitcode" \
-         --args readme_cpp/build/my_test.exe
+      - run: |
+          if [ "$RUNNER_OS" == "Windows" ]; then
+           echo MY_TEST_BINARY=./readme_cpp/build/my_test.exe >> $GITHUB_ENV
+          else
+           echo MY_TEST_BINARY=./readme_cpp/build/my_test >> $GITHUB_ENV
+          fi
+      - run: |
+          gdb -batch \
+          -ex "run" \
+          -ex "bt full" \
+          -ex "quit $_exitcode" \
+          --args $MY_TEST_BINARY
       - name: Execute tests
         run: | 
          mkdir -p readme_output
-         if [ "$RUNNER_OS" == "Windows" ]; then
-           ./readme_cpp/build/my_test.exe > readme_output/cpp_${{matrix.os}}.txt
-         else
-           ./readme_cpp/build/my_test > readme_output/cpp_${{matrix.os}}.txt
-         fi
+         $MY_TEST_BINARY > readme_output/cpp_${{matrix.os}}.txt
+         diff readme_output/cpp_${{matrix.os}}.txt <($MY_TEST_BINARY)
       - uses: actions/upload-artifact@v7
         with:
           name: readme_output-cpp_${{matrix.os}}
@@ -474,6 +481,14 @@ jobs:
           startup-options: -nojvm
           command: diary('readme_output/matlab.txt'), readme
 
+      - uses: matlab-actions/run-command@v3.3.0
+        with:
+          startup-options: -nojvm
+          command: diary('readme_output/matlab2.txt'), readme
+
+      - run: |
+          diff readme_output/matlab.txt readme_output/matlab2.txt || exit 1
+          rm readme_output/matlab2.txt 
       - uses: actions/upload-artifact@v7
         with:
           name: readme_output-matlab

@@ -146,6 +146,8 @@ import numpy as np
 import PyPartMC as ppmc
 from PyPartMC import si
 
+ppmc.rand_init(44)
+
 aero_data = ppmc.AeroData((
     #      [density, ions in solution, molecular weight, kappa, abifm_m, abifm_c]
     {"OC": [1000 *si.kg/si.m**3, 0, 1e-3 *si.kg/si.mol, 0.001, 0, 0]},
@@ -195,6 +197,9 @@ linking against the PyPartMC binary library file, but without involving the Pyth
 #include "PyPartMC/si.hpp"
 
 int main() {
+
+    rand_init(44);
+
     auto aero_data = std::make_shared<AeroData>(nlohmann::json({
         { {"OC", {1000.0 * si::kg / (si::m * si::m * si::m), 0.0, 1e-3 * si::kg / si::mol, 0.001, 0.0, 0.0}} },
         { {"BC", {1800.0 * si::kg / (si::m * si::m * si::m), 0.0, 1e-3 * si::kg / si::mol, 0.0,   0.0, 0.0}} }
@@ -280,6 +285,8 @@ using PyCall
 ppmc = pyimport("PyPartMC")
 si = ppmc["si"]
 
+ppmc.rand_init(44)
+
 aero_data = ppmc.AeroData((
   #       (density, ions in solution, molecular weight, kappa, abifm_m, abifm_c)
   Dict("OC"=>(1000 * si.kg/si.m^3, 0, 1e-3 * si.kg/si.mol, 0.001, 0, 0)),
@@ -324,6 +331,8 @@ notes (see the `readme_matlab` job definition in [PyPartMC CI workflow](https://
 ````Matlab
 ppmc = py.importlib.import_module('PyPartMC');
 si = py.importlib.import_module('PyPartMC').si;
+
+ppmc.rand_init(py.int(44));
 
 aero_data = ppmc.AeroData(py.tuple({ ...
   py.dict(pyargs("OC", py.tuple({1000 * si.kg/si.m^3, 0, 1e-3 * si.kg/si.mol, 0.001, 0, 0}))), ...
