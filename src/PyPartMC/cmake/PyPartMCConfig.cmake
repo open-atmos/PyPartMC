@@ -4,10 +4,12 @@ endif()
 
 find_package(Python 3.8 REQUIRED COMPONENTS Interpreter Development)
 
-set(PyPartMC_RUNTIME_LIBRARY "${PYPARTMC_LIB_FILE}")
-
 execute_process(
-    COMMAND ${Python_EXECUTABLE} -c "import nanobind, PyPartMC, os; from PyPartMC import _PyPartMC; print(f'{os.path.dirname(PyPartMC.__file__)};{nanobind.include_dir()};{_PyPartMC.__file__}')"
+    COMMAND ${Python_EXECUTABLE} -c "import nanobind, PyPartMC, os; from PyPartMC import _PyPartMC; print(
+    f'{os.path.dirname(PyPartMC.__file__)};'
+    + f'{nanobind.include_dir()};'
+    + f'{_PyPartMC.__file__}'
+    )"
     OUTPUT_VARIABLE PY_PATHS
     OUTPUT_STRIP_TRAILING_WHITESPACE
     RESULT_VARIABLE res
